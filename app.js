@@ -815,7 +815,6 @@ function bindInteractions() {
     event.preventDefault();
     const form = new FormData(event.target);
     const data = Object.fromEntries(form.entries());
-    sessionStorage.setItem("travelToKnowLeadDraft", JSON.stringify({ ...data, savedAt: new Date().toISOString() }));
     const subject = encodeURIComponent(`Travel To Know enquiry — ${data.service || "Travel service"}`);
     const body = encodeURIComponent([`Service: ${data.service || ""}`, `Name: ${data.name || ""}`, `Phone / WhatsApp: ${data.phone || ""}`, `Email: ${data.email || ""}`, `Travel date: ${data.date || ""}`, `Origin: ${data.origin || ""}`, `Destination / route: ${data.destination || ""}`, `Travellers: ${data.travellers || ""}`, `Budget: ${data.budget || ""}`, `Notes: ${data.notes || ""}`].join("\n"));
     showModal("Enquiry prepared", "", { mailto: `mailto:info@traveltoknow.com.bd?cc=traveltoknowbd@gmail.com&subject=${subject}&body=${body}` });
